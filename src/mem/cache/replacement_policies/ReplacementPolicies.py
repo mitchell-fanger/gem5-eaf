@@ -85,6 +85,13 @@ class BIPRP(LRURP):
     cxx_header = "mem/cache/replacement_policies/bip_rp.hh"
     btp = Param.Percent(3, "Percentage of blocks to be inserted as MRU")
 
+class EAFRP(BaseReplacementPolicy):
+    type = "EAFRP"
+    cxx_class = "gem5::replacement_policy::EAF"
+    cxx_header = "mem/cache/replacement_policies/eaf_rp.hh"
+    btp = Param.Percent(3, "Percentage of blocks to be inserted as MRU")
+    bits = Param.Int(5, "Size of EAF bloom filter")
+    hashes = Param.Int(2, "Number of hash functions for EAF bloom filter")
 
 class LIPRP(BIPRP):
     btp = 0
